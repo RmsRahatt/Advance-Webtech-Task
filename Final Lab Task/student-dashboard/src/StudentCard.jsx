@@ -3,15 +3,36 @@ import './App.css';
 import StatBadge from './StatBadge';
 import CourseTag from './CourseTag';
 
-export default function StudentCard({ name, id, avatar, gpa, major, credits, courses }) {
+export default function StudentCard({
+  name,
+  id,
+  avatar,
+  gpa,
+  major,
+  credits,
+  courses,
+  isFavorite,
+  onToggleFavorite,
+}) {
   return (
-    <div className="student-card">
+    <div className={`student-card ${isFavorite ? 'favorite-card' : ''}`}>
       <div className="student-top">
-        <img src={avatar} alt={name} className="student-avatar" />
-        <div>
-          <h3 className="student-name">{name}</h3>
-          <p className="student-id">ID: {id}</p>
+        <div className="student-profile">
+          <img src={avatar} alt={name} className="student-avatar" />
+          <div>
+            <h3 className="student-name">{name}</h3>
+            <p className="student-id">ID: {id}</p>
+          </div>
         </div>
+
+        <button
+          type="button"
+          className={`fav-btn ${isFavorite ? 'is-favorite' : ''}`}
+          onClick={() => onToggleFavorite(id)}
+          title={isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+        >
+          ★
+        </button>
       </div>
 
       <p className="student-major">{major}</p>
@@ -47,4 +68,6 @@ StudentCard.propTypes = {
       color: PropTypes.string.isRequired,
     })
   ).isRequired,
+  isFavorite: PropTypes.bool.isRequired,
+  onToggleFavorite: PropTypes.func.isRequired,
 };
