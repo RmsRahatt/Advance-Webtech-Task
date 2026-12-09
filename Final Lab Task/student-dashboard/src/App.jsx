@@ -1,122 +1,93 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import './App.css';
+import DashboardHeader from './DashboardHeader';
+import StatBadge from './StatBadge';
+import StudentCard from './StudentCard';
 
-function App() {
-  const [count, setCount] = useState(0)
+const studentsData = [
+  {
+    id: '23-55028-3',
+    name: 'Rahat Mostakim',
+    avatar: '/images/aiub.svg',
+    gpa: 3.88,
+    major: 'Computer Science & Engineering',
+    credits: 118,
+    courses: [
+      { courseName: 'Advanced Web Tech', color: '#2563eb' },
+      { courseName: 'Software Quality', color: '#059669' },
+      { courseName: 'Computer Networks', color: '#7c3aed' },
+    ],
+  },
+  {
+    id: '23-55041-3',
+    name: 'Pranta Saha',
+    avatar: '/images/aiub.svg',
+    gpa: 3.92,
+    major: 'Computer Science & Engineering',
+    credits: 120,
+    courses: [
+      { courseName: 'Machine Learning', color: '#db2777' },
+      { courseName: 'Advanced Web Tech', color: '#2563eb' },
+    ],
+  },
+  {
+    id: '23-55102-3',
+    name: 'Nusrat Jahan',
+    avatar: '/images/aiub.svg',
+    gpa: 3.75,
+    major: 'Software Engineering',
+    credits: 105,
+    courses: [
+      { courseName: 'UI/UX Design', color: '#d97706' },
+      { courseName: 'Database Systems', color: '#0891b2' },
+    ],
+  },
+  {
+    id: '23-55189-3',
+    name: 'Tanvir Ahmed',
+    avatar: '/images/aiub.svg',
+    gpa: 3.64,
+    major: 'Data Science',
+    credits: 96,
+    courses: [
+      { courseName: 'Data Mining', color: '#4f46e5' },
+      { courseName: 'Statistics', color: '#059669' },
+      { courseName: 'Python Lab', color: '#dc2626' },
+    ],
+  },
+];
+
+export default function App() {
+  const averageGpa = (
+    studentsData.reduce((sum, student) => sum + student.gpa, 0) / studentsData.length
+  ).toFixed(2);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="dashboard-container">
+      <DashboardHeader
+        title="AIUB Student Dashboard"
+        tagline="Department of Computer Science — Academic Performance Tracker"
+      ></DashboardHeader>
 
-      <div className="ticks"></div>
+      <div className="summary-bar">
+        <StatBadge label="Total Students" value={studentsData.length}></StatBadge>
+        <StatBadge label="Average GPA" value={averageGpa}></StatBadge>
+        <StatBadge label="Semester" value="Fall 2026"></StatBadge>
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <div className="student-grid">
+        {studentsData.map((student) => (
+          <StudentCard
+            key={student.id}
+            name={student.name}
+            id={student.id}
+            avatar={student.avatar}
+            gpa={student.gpa}
+            major={student.major}
+            credits={student.credits}
+            courses={student.courses}
+          ></StudentCard>
+        ))}
+      </div>
+    </div>
+  );
 }
-
-export default App

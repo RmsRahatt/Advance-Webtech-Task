@@ -1,0 +1,50 @@
+import PropTypes from 'prop-types';
+import './App.css';
+import StatBadge from './StatBadge';
+import CourseTag from './CourseTag';
+
+export default function StudentCard({ name, id, avatar, gpa, major, credits, courses }) {
+  return (
+    <div className="student-card">
+      <div className="student-top">
+        <img src={avatar} alt={name} className="student-avatar" />
+        <div>
+          <h3 className="student-name">{name}</h3>
+          <p className="student-id">ID: {id}</p>
+        </div>
+      </div>
+
+      <p className="student-major">{major}</p>
+
+      <div className="stats-row">
+        <StatBadge label="GPA" value={gpa.toFixed(2)}></StatBadge>
+        <StatBadge label="Credits" value={credits}></StatBadge>
+      </div>
+
+      <div className="courses-container">
+        {courses.map((course, index) => (
+          <CourseTag
+            key={index}
+            courseName={course.courseName}
+            color={course.color}
+          ></CourseTag>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+StudentCard.propTypes = {
+  name: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
+  avatar: PropTypes.string.isRequired,
+  gpa: PropTypes.number.isRequired,
+  major: PropTypes.string.isRequired,
+  credits: PropTypes.number.isRequired,
+  courses: PropTypes.arrayOf(
+    PropTypes.shape({
+      courseName: PropTypes.string.isRequired,
+      color: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+};

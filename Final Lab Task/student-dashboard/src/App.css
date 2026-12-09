@@ -4,11 +4,10 @@
   padding: var(--space-lg);
 }
 
-
 .dashboard-header {
-  background-color: var(--card-bg);
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: var(--space-lg);
   margin-bottom: var(--space-lg);
   display: flex;
@@ -16,40 +15,41 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-md);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
 }
 
 .header-title {
   font-size: var(--font-lg);
-  color: var(--primary-color);
+  color: #ffffff;
   font-weight: 700;
 }
 
 .header-tagline {
   font-size: var(--font-sm);
-  color: var(--text-muted);
+  color: #e0f2fe;
   margin-top: 4px;
 }
 
 .header-nav {
   display: flex;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 .header-nav a {
   text-decoration: none;
-  color: var(--text-main);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
   font-weight: 600;
   font-size: var(--font-sm);
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: background-color 0.2s;
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .header-nav a:hover {
-  background-color: var(--bg-color);
+  background-color: #ffffff;
   color: var(--primary-color);
 }
-
 
 .summary-bar {
   display: flex;
@@ -58,6 +58,12 @@
   flex-wrap: wrap;
 }
 
+.summary-bar .stat-badge {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+}
 
 .student-grid {
   display: grid;
@@ -68,12 +74,18 @@
 .student-card {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: var(--space-md);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
 }
 
 .student-top {
@@ -87,12 +99,15 @@
   height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--primary-color);
+  border: 2px solid #38bdf8;
+  background-color: var(--primary-light);
+  padding: 2px;
 }
 
 .student-name {
   font-size: var(--font-md);
   font-weight: 700;
+  color: var(--text-main);
 }
 
 .student-id {
@@ -113,9 +128,8 @@
   margin-top: 4px;
 }
 
-
 .stat-badge {
-  background-color: var(--bg-color);
+  background-color: var(--primary-light);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 6px 10px;
@@ -126,15 +140,14 @@
 }
 
 .stat-label {
-  color: var(--text-muted);
-  font-weight: 500;
+  color: var(--primary-dark);
+  font-weight: 600;
 }
 
 .stat-value {
   color: var(--text-main);
   font-weight: 700;
 }
-
 
 .courses-container {
   display: flex;
