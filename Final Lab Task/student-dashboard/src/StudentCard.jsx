@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import './App.css';
 import StatBadge from './StatBadge';
@@ -11,9 +12,16 @@ export default function StudentCard({
   major,
   credits,
   courses,
-  isFavorite,
-  onToggleFavorite,
+  onFavoriteToggle,
 }) {
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const handleToggle = () => {
+    const nextState = !isFavorite;
+    setIsFavorite(nextState);
+    onFavoriteToggle(nextState);
+  };
+
   return (
     <div className={`student-card ${isFavorite ? 'favorite-card' : ''}`}>
       <div className="student-top">
@@ -28,10 +36,9 @@ export default function StudentCard({
         <button
           type="button"
           className={`fav-btn ${isFavorite ? 'is-favorite' : ''}`}
-          onClick={() => onToggleFavorite(id)}
-          title={isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+          onClick={handleToggle}
         >
-          ★
+          {isFavorite ? '♥' : '♡'}
         </button>
       </div>
 
@@ -68,6 +75,5 @@ StudentCard.propTypes = {
       color: PropTypes.string.isRequired,
     })
   ).isRequired,
-  isFavorite: PropTypes.bool.isRequired,
-  onToggleFavorite: PropTypes.func.isRequired,
+  onFavoriteToggle: PropTypes.func.isRequired,
 };

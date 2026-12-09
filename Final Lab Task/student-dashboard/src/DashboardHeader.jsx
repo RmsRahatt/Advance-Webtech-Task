@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import './App.css';
 
-export default function DashboardHeader({ title, tagline }) {
+export default function DashboardHeader({ title, tagline, favoriteCount }) {
   return (
     <header className="dashboard-header">
       <div>
@@ -9,11 +9,14 @@ export default function DashboardHeader({ title, tagline }) {
         <p className="header-tagline">{tagline}</p>
       </div>
 
-      <nav className="header-nav">
-        <a href="#overview">Overview</a>
-        <a href="#students">Students</a>
-        <a href="#courses">Courses</a>
-      </nav>
+      <div className="header-right">
+        <span className="header-fav-badge">Favorites: {favoriteCount}</span>
+        <nav className="header-nav">
+          <a href="#overview">Overview</a>
+          <a href="#students">Students</a>
+          <a href="#courses">Courses</a>
+        </nav>
+      </div>
     </header>
   );
 }
@@ -21,4 +24,5 @@ export default function DashboardHeader({ title, tagline }) {
 DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
+  favoriteCount: PropTypes.number.isRequired,
 };

@@ -30,6 +30,22 @@
   margin-top: 4px;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.header-fav-badge {
+  background-color: #ffffff;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: var(--font-sm);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
 .header-nav {
   display: flex;
   gap: var(--space-sm);
@@ -72,15 +88,20 @@
   padding: var(--space-md);
   margin-bottom: var(--space-lg);
   display: flex;
+  justify-content: space-between;
   gap: var(--space-md);
   flex-wrap: wrap;
   align-items: center;
   box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
 }
 
-.search-input {
+.search-bar {
   flex: 1;
   min-width: 220px;
+}
+
+.search-input {
+  width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -96,19 +117,14 @@
   background-color: #ffffff;
 }
 
-.sort-select {
-  padding: 10px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  font-size: var(--font-sm);
-  color: var(--text-main);
-  background-color: var(--bg-color);
-  cursor: pointer;
-  outline: none;
+.sort-controls {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 
-.filter-btn {
-  padding: 10px 16px;
+.sort-btn {
+  padding: 9px 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: var(--font-sm);
@@ -119,7 +135,7 @@
   transition: all 0.2s ease;
 }
 
-.filter-btn.active {
+.sort-btn.active {
   background-color: var(--primary-color);
   color: #ffffff;
   border-color: var(--primary-color);
@@ -144,7 +160,7 @@
 }
 
 .student-card.favorite-card {
-  border: 2px solid #f59e0b;
+  border: 2px solid #ef4444;
 }
 
 .student-card:hover {
@@ -190,9 +206,9 @@
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  font-size: 1.1rem;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
   color: #94a3b8;
   cursor: pointer;
   display: flex;
@@ -203,9 +219,9 @@
 }
 
 .fav-btn.is-favorite {
-  background-color: #fef3c7;
-  border-color: #f59e0b;
-  color: #f59e0b;
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #ef4444;
 }
 
 .student-major {
