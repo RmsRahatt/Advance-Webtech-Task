@@ -22,9 +22,22 @@
 }
 
 body {
-  font-family: 'Segoe UI', Roboto, sans-serif;
+  font-family: "Segoe UI", Roboto, sans-serif;
   background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
   min-height: 100vh;
   color: var(--text-main);
   line-height: 1.5;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --primary-color: #38bdf8;
+  --primary-light: #0f2942;
+  --primary-dark: #7dd3fc;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
 }
