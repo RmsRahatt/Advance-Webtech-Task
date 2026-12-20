@@ -1,7 +1,11 @@
-import PropTypes from 'prop-types';
-import './App.css';
+import { useContext } from "react";
+import PropTypes from "prop-types";
+import { ThemeContext } from "./ThemeContext";
+import "./App.css";
 
 export default function DashboardHeader({ title, tagline, favoriteCount }) {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
   return (
     <header className="dashboard-header">
       <div>
@@ -16,6 +20,13 @@ export default function DashboardHeader({ title, tagline, favoriteCount }) {
           <a href="#students">Students</a>
           <a href="#courses">Courses</a>
         </nav>
+        <button
+          type="button"
+          className="sort-btn"
+          onClick={toggleTheme}
+        >
+          {theme === "light" ? "Dark Mode" : "Light Mode"}
+        </button>
       </div>
     </header>
   );
