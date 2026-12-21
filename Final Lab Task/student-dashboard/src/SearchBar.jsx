@@ -1,7 +1,10 @@
-import PropTypes from 'prop-types';
-import './App.css';
+import { useContext } from "react";
+import { StudentContext } from "./StudentContext";
+import "./App.css";
 
-export default function SearchBar({ searchQuery, onSearchChange }) {
+export default function SearchBar() {
+  const { searchQuery, setSearchQuery } = useContext(StudentContext);
+
   return (
     <div className="search-bar">
       <input
@@ -9,13 +12,8 @@ export default function SearchBar({ searchQuery, onSearchChange }) {
         className="search-input"
         placeholder="Search by name or major.."
         value={searchQuery}
-        onChange={(e) => onSearchChange(e.target.value)}
+        onChange={(e) => setSearchQuery(e.target.value)}
       />
     </div>
   );
 }
-
-SearchBar.propTypes = {
-  searchQuery: PropTypes.string.isRequired,
-  onSearchChange: PropTypes.func.isRequired,
-};
