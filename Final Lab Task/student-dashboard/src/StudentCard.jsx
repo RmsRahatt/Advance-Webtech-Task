@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import PropTypes from 'prop-types';
-import './App.css';
-import StatBadge from './StatBadge';
-import CourseTag from './CourseTag';
+import { useContext } from "react";
+import PropTypes from "prop-types";
+import { StudentContext } from "./StudentContext";
+import CourseTag from "./CourseTag";
+import StatBadge from "./StatBadge";
+import "./App.css";
 
 export default function StudentCard({
   name,
@@ -12,18 +13,23 @@ export default function StudentCard({
   major,
   credits,
   courses,
-  onFavoriteToggle,
 }) {
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { favorites, toggleFavorite, removeStudent } =
+    useContext(StudentContext);
 
-  const handleToggle = () => {
-    const nextState = !isFavorite;
-    setIsFavorite(nextState);
-    onFavoriteToggle(nextState);
-  };
+  const isFavorite = favorites.includes(id);
+
+  let cardClass = "student-card";
+  let favClass = "fav-btn";
+  let favText = "♡";
+  if (isFavorite) {
+    cardClass = "student-card favorite-card";
+    favClass = "fav-btn is-favorite";
+    favText = "♥";
+  }
 
   return (
-    <div className={`student-card ${isFavorite ? 'favorite-card' : ''}`}>
+    <div className={cardClass}>
       <div className="student-top">
         <div className="student-profile">
           <img src={avatar} alt={name} className="student-avatar" />
@@ -32,32 +38,40 @@ export default function StudentCard({
             <p className="student-id">ID: {id}</p>
           </div>
         </div>
-
         <button
           type="button"
-          className={`fav-btn ${isFavorite ? 'is-favorite' : ''}`}
-          onClick={handleToggle}
+          className={favClass}
+          onClick={() => toggleFavorite(id)}
+          title={isFavorite ? "Remove from Favorites" : "Add to Favorites"}
         >
-          {isFavorite ? '♥' : '♡'}
+          {favText}
         </button>
       </div>
 
       <p className="student-major">{major}</p>
 
       <div className="stats-row">
-        <StatBadge label="GPA" value={gpa.toFixed(2)}></StatBadge>
-        <StatBadge label="Credits" value={credits}></StatBadge>
+        <StatBadge label="GPA" value={gpa.toFixed(2)} />
+        <StatBadge label="Credits" value={credits} />
       </div>
 
       <div className="courses-container">
-        {courses.map((course, index) => (
+        {courses.map((course) => (
           <CourseTag
-            key={index}
+            key={course.courseName}
             courseName={course.courseName}
             color={course.color}
-          ></CourseTag>
+          />
         ))}
       </div>
+
+      <button
+        type="button"
+        className="remove-btn"
+        onClick={() => removeStudent(id)}
+      >
+        Remove Student
+      </button>
     </div>
   );
 }
@@ -75,5 +89,4 @@ StudentCard.propTypes = {
       color: PropTypes.string.isRequired,
     })
   ).isRequired,
-  onFavoriteToggle: PropTypes.func.isRequired,
 };
