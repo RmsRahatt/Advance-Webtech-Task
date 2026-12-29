@@ -1,16 +1,24 @@
-import { products } from "@/data/products"
+import { Product } from "@/types/product"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import axios from "axios"
 
 export default async function ProductDetails({ params }: {
     params: Promise<{ id: string }>
 }) {
     const { id } = await params
 
-    const product = products.find(p => p.id === Number(id))
+    let product: Product
 
-    if (!product) {
-        notFound()
+    try {
+        const response = await axios.get(`http://localhost:4000/products/${id}`)
+        product = response.data.data
+    }
+    catch (error) {
+        if (axios.isAxiosError(error)) {
+            return <p>{error.response?.data?.message ?? "Failed to load product"}</p>
+        }
+
+        return <p>Failed to load product</p>
     }
 
     return (
@@ -27,7 +35,9 @@ export default async function ProductDetails({ params }: {
             <p>Created At: {product.createdAt}</p>
             <p>Updated At: {product.updatedAt}</p>
 
-            <Link href="/products">Back to products</Link>
+            <Link href="/products" className="text-blue-600 hover:underline">
+                Back to products
+            </Link>
         </>
     )
 }
