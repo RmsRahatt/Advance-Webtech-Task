@@ -1,24 +1,18 @@
+import ProductCard from "@/custom_components/ProductCard"
 import { products } from "@/data/products"
 
-export default function Home() {
-
-    const totalProducts = products.length
-    const activeProducts = products.filter(p => p.isActive).length
-
-    let totalStock = 0
-
-    for (const p of products) {
-        totalStock += p.stock
-    }
-
+export default function Products() {
     return (
         <>
-            <h1>Product Inventory</h1>
-            <p>Manage your products easily</p>
+            <h1>Products</h1>
 
-            <p>Total Products: {totalProducts}</p>
-            <p>Active Products: {activeProducts}</p>
-            <p>Total Stock: {totalStock}</p>
+            <div className="grid grid-cols-3 gap-4">
+                {
+                    products.map((p) => (
+                        <ProductCard key={p.id} product={p}></ProductCard>
+                    ))
+                }
+            </div>
         </>
     )
 }

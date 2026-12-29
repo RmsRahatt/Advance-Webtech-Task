@@ -14,7 +14,9 @@ export default function ProductCard({ product }: {
             <p>Description: {product.description ?? "No description"}</p>
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
 
-            <Link href={`/products/${product.id}`}>View details</Link>
+            <Link href={`/products/${product.id}`} className="text-blue-600 hover:underline">
+                View details
+            </Link>
         </div>
     )
 }
