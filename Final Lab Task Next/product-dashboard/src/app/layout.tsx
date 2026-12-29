@@ -3,20 +3,16 @@ import "./globals.css"
 import Navbar from "@/custom_components/Navbar"
 
 export const metadata: Metadata = {
-    title: "Product Dashboard",
-    description: "Next.js Product Dashboard App"
+    title: "Product Inventory",
+    description: "Product Inventory Management System"
 }
 
-export default function RootLayout({
-    children
-}: {
-    children: React.ReactNode
-}) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html lang="en">
             <body>
-                <Navbar />
-                <main className="p-6">{children}</main>
+                <Navbar></Navbar>
+                {children}
             </body>
         </html>
     )

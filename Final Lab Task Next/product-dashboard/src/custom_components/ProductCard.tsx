@@ -1,5 +1,6 @@
 import { Product } from "@/types/product"
 import styles from "./ProductCard.module.css"
+import Link from "next/link"
 
 export default function ProductCard({ product }: {
     product: Product
@@ -12,6 +13,8 @@ export default function ProductCard({ product }: {
             <p>Stock: {product.stock}</p>
             <p>Description: {product.description ?? "No description"}</p>
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
+
+            <Link href={`/products/${product.id}`}>View details</Link>
         </div>
     )
 }

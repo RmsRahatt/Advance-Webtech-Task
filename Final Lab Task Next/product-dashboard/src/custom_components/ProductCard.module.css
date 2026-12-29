@@ -1,6 +1,7 @@
 .card {
-    border: 1px solid #cccccc;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+    padding: var(--card-padding);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 5px var(--shadow-color);
+    font-size: var(--font-size);
 }
