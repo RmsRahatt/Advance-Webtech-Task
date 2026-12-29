@@ -1,6 +1,8 @@
 import { Product } from "@/types/product"
 import Link from "next/link"
 import axios from "axios"
+import PriceStockForm from "@/custom_components/PriceStockForm"
+import ToggleActive from "@/custom_components/ToggleActive"
 
 export default async function ProductDetails({ params }: {
     params: Promise<{ id: string }>
@@ -31,9 +33,19 @@ export default async function ProductDetails({ params }: {
             <p>Price: {product.price}</p>
             <p>Stock: {product.stock}</p>
             <p>Category: {product.category}</p>
-            <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
+
+            <ToggleActive product={product}></ToggleActive>
+
             <p>Created At: {product.createdAt}</p>
             <p>Updated At: {product.updatedAt}</p>
+
+            <PriceStockForm product={product}></PriceStockForm>
+
+            <Link href={`/products/${product.id}/edit`} className="text-blue-600 hover:underline">
+                Edit
+            </Link>
+
+            <br />
 
             <Link href="/products" className="text-blue-600 hover:underline">
                 Back to products

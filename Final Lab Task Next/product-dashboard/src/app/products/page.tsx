@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import { Product } from "@/types/product"
 import ProductCard from "@/custom_components/ProductCard"
+import Link from "next/link"
 
 export default function Products() {
 
@@ -34,6 +35,7 @@ export default function Products() {
             catch {
                 if (ignore) return
 
+                setProducts([])
                 setErrorMsg("Failed to load products")
             }
 
@@ -51,9 +53,35 @@ export default function Products() {
         setSearch({ text: keyword.trim() })
     }
 
+    async function deleteProduct(id: number) {
+
+        if (confirm("Are you sure you want to delete this product?")) {
+            try {
+                await axios.delete(`http://localhost:4000/products/${id}`)
+
+                setProducts(current => current.filter(p => p.id !== id))
+                setErrorMsg("")
+            }
+            catch (error) {
+                if (axios.isAxiosError(error)) {
+                    setErrorMsg(error.response?.data?.message ?? "Failed to delete product")
+                }
+                else {
+                    setErrorMsg("Failed to delete product")
+                }
+            }
+        }
+    }
+
     return (
         <>
             <h1>Products</h1>
+
+            <Link href="/products/new" className="text-blue-600 hover:underline">
+                Add Product
+            </Link>
+
+            <br />
 
             <label htmlFor="search">Search Product: </label>
 
@@ -72,17 +100,26 @@ export default function Products() {
 
             {loading && <p>Loading...</p>}
 
-            {!loading && errorMsg && <p>{errorMsg}</p>}
+            {!loading && errorMsg && <p className="text-red-600">{errorMsg}</p>}
 
             {!loading && !errorMsg && products.length === 0 &&
                 <p>No products yet</p>
             }
 
-            {!loading && !errorMsg &&
+            {!loading &&
                 <div className="grid grid-cols-3 gap-4">
                     {
                         products.map((p) => (
-                            <ProductCard key={p.id} product={p}></ProductCard>
+                            <div key={p.id}>
+
+                                <ProductCard product={p}></ProductCard>
+
+                                <button className="bg-red-600 text-white p-2"
+                                    onClick={() => deleteProduct(p.id)}>
+                                    Delete
+                                </button>
+
+                            </div>
                         ))
                     }
                 </div>
