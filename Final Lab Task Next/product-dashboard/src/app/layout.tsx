@@ -1,19 +1,26 @@
 import type { Metadata } from "next"
-import "./globals.css"
 import Navbar from "@/custom_components/Navbar"
+import "./globals.css"
 
 export const metadata: Metadata = {
     title: "Product Inventory",
-    description: "Product Inventory Management System"
+    description: "Manage products, prices and stock levels."
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: {
+    children: React.ReactNode
+}) {
     return (
-        <html lang="en">
-            <body>
-                <Navbar></Navbar>
+        <html lang="en" suppressHydrationWarning>
+
+            <body className="min-h-screen bg-sky-50 antialiased dark:bg-slate-950">
+
+                <Navbar />
+
                 {children}
+
             </body>
+
         </html>
     )
 }

@@ -1,104 +1,71 @@
-"use client"
-
-import { useEffect, useState } from "react"
 import axios from "axios"
 import { Product } from "@/types/product"
 
-export default function Home() {
+export const dynamic = "force-dynamic"
 
-    const [products, setProducts] = useState<Product[] | null>(null)
-    const [errorMsg, setErrorMsg] = useState<string>("")
+export default async function Home() {
 
-    useEffect(() => {
-        async function loadData() {
-            try {
-                const response = await axios.get("http://localhost:4000/products")
-                setProducts(response.data.data)
-            }
-            catch {
-                setErrorMsg("Failed to load products")
-            }
-        }
+    let products: Product[] = []
 
-        loadData()
-    }, [])
-
-    if (errorMsg) return <p className="text-red-600 p-5">{errorMsg}</p>
-
-    if (!products) return <p className="text-center p-5">Loading...</p>
-
-    const totalProducts = products.length
-    const activeProducts = products.filter(p => p.isActive).length
-
-    let totalStock = 0
-
-    for (const p of products) {
-        totalStock += p.stock
+    try {
+        const response = await axios.get("http://localhost:4000/products")
+        products = response.data.data
+    }
+    catch {
+        return (
+            <p role="alert" className="mx-auto mt-8 max-w-xl rounded-lg bg-red-100 p-4
+                text-red-800 dark:bg-red-950 dark:text-red-200">
+                Failed to load products
+            </p>
+        )
     }
 
+    const activeProducts = products.filter(p => p.isActive).length
+    const totalStock = products.reduce((sum, p) => sum + p.stock, 0)
+
+    const card = "rounded-2xl border-t-4 border-brand bg-white p-7 shadow-md dark:border-sky-400 dark:bg-slate-800"
+
+    const number = "mt-4 text-5xl font-bold text-brand dark:text-sky-300"
+
     return (
-        <div className="min-h-screen bg-linear-to-b from-sky-100 to-sky-50">
+        <main className="min-h-[calc(100dvh-4rem)] bg-linear-to-b from-sky-100 to-sky-50
+            dark:from-slate-900 dark:to-slate-950">
 
-            <div className="max-w-6xl mx-auto px-6 py-16">
+            <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-16">
 
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl sm:text-5xl font-bold text-brand-dark">
-                        Product Inventory
-                    </h1>
+                <h1 className="text-3xl font-bold text-brand-dark sm:text-5xl dark:text-sky-300">
+                    Product Inventory
+                </h1>
 
-                    <p className="text-slate-600 text-lg mt-3">
-                        Manage your products easily
-                    </p>
-                </div>
+                <p className="mt-3 text-slate-600 sm:text-lg dark:text-slate-300">
+                    Manage your products easily
+                </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="mt-10 grid gap-6 text-lg font-semibold text-slate-600
+                    md:grid-cols-3 dark:text-slate-200">
 
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center
-                        border-t-4 border-brand hover:shadow-xl
-                        hover:-translate-y-1 transition duration-300">
-
-                        <h2 className="text-lg font-semibold text-slate-600">
-                            Total Products
-                        </h2>
-
-                        <p className="text-5xl font-bold text-brand mt-4">
-                            {totalProducts}
-                        </p>
-
+                    <div className={card}>
+                        <h2>Total Products</h2>
+                        <p className={number}>{products.length}</p>
                     </div>
 
-                    <div className="bg-brand-dark rounded-2xl shadow-md p-8 text-center
-                        border-t-4 border-sky-400 hover:shadow-xl
-                        hover:-translate-y-1 transition duration-300">
+                    <div className="rounded-2xl border-t-4 border-sky-400 bg-brand-dark
+                        p-7 text-white shadow-md dark:bg-sky-800">
 
-                        <h2 className="text-lg font-semibold text-sky-100">
-                            Active Products
-                        </h2>
+                        <h2>Active Products</h2>
 
-                        <p className="text-5xl font-bold text-white mt-4">
+                        <p className="mt-4 text-5xl font-bold">
                             {activeProducts}
                         </p>
-
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-md p-8 text-center
-                        border-t-4 border-brand hover:shadow-xl
-                        hover:-translate-y-1 transition duration-300">
-
-                        <h2 className="text-lg font-semibold text-slate-600">
-                            Total Stock
-                        </h2>
-
-                        <p className="text-5xl font-bold text-brand mt-4">
-                            {totalStock}
-                        </p>
-
+                    <div className={card}>
+                        <h2>Total Stock</h2>
+                        <p className={number}>{totalStock}</p>
                     </div>
 
                 </div>
-
             </div>
-
-        </div>
+        </main>
     )
 }

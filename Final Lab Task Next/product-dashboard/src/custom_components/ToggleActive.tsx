@@ -13,6 +13,7 @@ export default function ToggleActive({ product }: {
     const [errorMsg, setErrorMsg] = useState<string>("")
 
     async function toggleProduct() {
+
         try {
             const response = await axios.patch(
                 `http://localhost:4000/products/${product.id}/toggle`
@@ -32,9 +33,11 @@ export default function ToggleActive({ product }: {
 
                 <span className={`text-xs font-semibold px-3 py-1 rounded-full
                     ${isActive
-                        ? "bg-green-100 text-green-700"
-                        : "inactive bg-gray-200 text-gray-700"}`}>
+                        ? "bg-green-100 text-green-700 dark:bg-emerald-950 dark:text-emerald-300"
+                        : "inactive bg-gray-200 text-gray-700 dark:bg-slate-700 dark:text-slate-100"}`}>
+
                     {isActive ? "Active" : "Inactive"}
+
                 </span>
 
                 <Button variant="secondary" onClick={toggleProduct}>
@@ -44,8 +47,11 @@ export default function ToggleActive({ product }: {
             </div>
 
             {errorMsg &&
-                <p className="bg-red-100 text-red-700 p-3 rounded-lg mt-3">
+                <p className="bg-red-100 text-red-700 p-3 rounded-lg mt-3
+                    dark:bg-red-950 dark:text-red-200">
+
                     {errorMsg}
+
                 </p>
             }
         </>
