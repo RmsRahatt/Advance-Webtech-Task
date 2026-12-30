@@ -4,6 +4,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import axios from "axios"
 import { Product } from "@/types/product"
+import { getErrors } from "./ProductForm"
+import Button from "./Button"
 
 export default function PriceStockForm({ product }: {
     product: Product
@@ -13,53 +15,99 @@ export default function PriceStockForm({ product }: {
 
     const [price, setPrice] = useState(String(product.price))
     const [stock, setStock] = useState(String(product.stock))
-    const [errorMsg, setErrorMsg] = useState<string>("")
+    const [errors, setErrors] = useState<string[]>([])
+    const [saving, setSaving] = useState(false)
+
+    const inputStyle = "mt-2 w-full rounded-lg border border-sky-200 px-3 py-2.5 font-normal outline-none focus:ring-2 focus:ring-brand aria-[invalid=true]:border-red-500"
 
     async function updateProduct() {
+
+        setSaving(true)
+        setErrors([])
+
         try {
             await axios.patch(`http://localhost:4000/products/${product.id}`, {
                 price: Number(price),
                 stock: Number(stock)
             })
 
-            setErrorMsg("")
             router.refresh()
         }
         catch (error) {
-            const message = axios.isAxiosError(error)
-                ? error.response?.data?.message
-                : null
-
-            setErrorMsg(Array.isArray(message)
-                ? message.join(", ")
-                : message || "Failed to update product")
+            setErrors(getErrors(error))
+        }
+        finally {
+            setSaving(false)
         }
     }
 
     return (
-        <>
-            <label htmlFor="price">Price: </label>
-            <input type="number" id="price" step="any"
-                className="border"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)} />
+        <form className="rounded-2xl border border-sky-200 bg-white
+            p-6 shadow-md sm:p-8 lg:col-span-2"
 
-            <br />
+            onSubmit={(e) => {
+                e.preventDefault()
+                updateProduct()
+            }}>
 
-            <label htmlFor="stock">Stock: </label>
-            <input type="number" id="stock"
-                className="border"
-                value={stock}
-                onChange={(e) => setStock(e.target.value)} />
+            <h2 className="mb-5 text-xl font-bold text-brand-dark">
+                Update price &amp; stock
+            </h2>
 
-            <br />
+            {errors.length > 0 &&
+                <div role="alert"
+                    className="mb-5 rounded-lg bg-red-100 p-3
+                    text-sm text-red-800">
 
-            <button className="bg-blue-700 text-white p-2"
-                onClick={updateProduct}>
-                Update
-            </button>
+                    {errors.map(message => (
+                        <p key={message}>{message}</p>
+                    ))}
 
-            <p className="text-red-600">{errorMsg}</p>
-        </>
+                </div>
+            }
+
+            <div className="mb-6 grid gap-5 text-sm font-semibold
+                text-slate-700 sm:grid-cols-2 lg:grid-cols-1">
+
+                <label>
+                    Price ($)
+
+                    <input
+                        type="number"
+                        step="any"
+                        required
+                        className={inputStyle}
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        aria-invalid={errors.some(msg => msg.startsWith("price "))}
+                    />
+
+                </label>
+
+                <label>
+                    Stock
+
+                    <input
+                        type="number"
+                        required
+                        className={inputStyle}
+                        value={stock}
+                        onChange={(e) => setStock(e.target.value)}
+                        aria-invalid={errors.some(msg => msg.startsWith("stock "))}
+                    />
+
+                </label>
+
+            </div>
+
+            <div className="grid">
+
+                <Button type="submit" variant="primary" disabled={saving}>
+                    {saving ? "Updating..." : "Update"}
+                </Button>
+
+            </div>
+
+        </form>
     )
 }
