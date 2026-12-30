@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import axios from "axios"
+import Button from "./Button"
 
 export type ProductFormData = {
     name: string,
@@ -11,77 +13,188 @@ export type ProductFormData = {
     isActive: boolean
 }
 
-export default function ProductForm({ initialValues, submitData }: {
+export function getErrors(error: unknown) {
+    const message = axios.isAxiosError(error)
+        ? error.response?.data?.message
+        : null
+
+    return Array.isArray(message)
+        ? message
+        : [message || "Request failed. Please try again."]
+}
+
+export default function ProductForm({
+    initialValues, submitData, errors, edit = false
+}: {
     initialValues: ProductFormData,
-    submitData: (data: ProductFormData) => Promise<void>
+    submitData: (data: ProductFormData) => Promise<void>,
+    errors: string[],
+    edit?: boolean
 }) {
 
     const [formData, setFormData] = useState(initialValues)
+    const [saving, setSaving] = useState(false)
+
+    const inputStyle = "mt-2 w-full rounded-lg border border-sky-200 bg-white px-3 py-2.5 font-normal text-slate-900 outline-none focus:ring-2 focus:ring-brand aria-[invalid=true]:border-red-500"
+
+    function invalid(field: string) {
+        return errors.some(message => message.startsWith(field + " "))
+    }
 
     return (
-        <form onSubmit={(e) => {
-            e.preventDefault()
-            submitData(formData)
-        }}>
+        <main className="min-h-screen bg-linear-to-b from-sky-100
+            to-sky-50 px-4 py-8 sm:py-12">
 
-            <label htmlFor="name">Name: </label>
-            <input type="text" id="name" className="border"
-                value={formData.name}
-                onChange={(e) => setFormData({
-                    ...formData, name: e.target.value
-                })} />
+            <div className="mx-auto max-w-2xl">
 
-            <br />
+                <h1 className="mb-6 text-3xl font-bold text-brand-dark sm:text-4xl">
+                    {edit ? "Edit Product" : "Add Product"}
+                </h1>
 
-            <label htmlFor="description">Description: </label>
-            <input type="text" id="description" className="border"
-                value={formData.description}
-                onChange={(e) => setFormData({
-                    ...formData, description: e.target.value
-                })} />
+                <form className="space-y-6 rounded-2xl border border-sky-200
+                    bg-white p-5 text-sm font-semibold text-slate-700
+                    shadow-md sm:p-8"
 
-            <br />
+                    onSubmit={async (e) => {
+                        e.preventDefault()
+                        setSaving(true)
+                        await submitData(formData)
+                        setSaving(false)
+                    }}>
 
-            <label htmlFor="price">Price: </label>
-            <input type="number" id="price" step="any" className="border"
-                value={formData.price}
-                onChange={(e) => setFormData({
-                    ...formData, price: e.target.value
-                })} />
+                    {errors.length > 0 &&
+                        <div role="alert"
+                            className="rounded-lg bg-red-100 p-4 text-red-800">
 
-            <br />
+                            {errors.map(message => (
+                                <p key={message}>{message}</p>
+                            ))}
 
-            <label htmlFor="stock">Stock: </label>
-            <input type="number" id="stock" className="border"
-                value={formData.stock}
-                onChange={(e) => setFormData({
-                    ...formData, stock: e.target.value
-                })} />
+                        </div>
+                    }
 
-            <br />
+                    <div className="grid gap-5 sm:grid-cols-2">
 
-            <label htmlFor="category">Category: </label>
-            <input type="text" id="category" className="border"
-                value={formData.category}
-                onChange={(e) => setFormData({
-                    ...formData, category: e.target.value
-                })} />
+                        <label>
+                            Product name
 
-            <br />
+                            <input
+                                type="text"
+                                className={inputStyle}
+                                placeholder="iPhone 15 Pro"
+                                aria-invalid={invalid("name")}
+                                value={formData.name}
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    name: e.target.value
+                                })}
+                            />
 
-            <label htmlFor="isActive">Active: </label>
-            <input type="checkbox" id="isActive"
-                checked={formData.isActive}
-                onChange={(e) => setFormData({
-                    ...formData, isActive: e.target.checked
-                })} />
+                        </label>
 
-            <br />
+                        <label>
+                            Category
 
-            <button type="submit" className="bg-blue-700 text-white p-2">
-                Submit
-            </button>
+                            <input
+                                type="text"
+                                className={inputStyle}
+                                placeholder="Electronics"
+                                aria-invalid={invalid("category")}
+                                value={formData.category}
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    category: e.target.value
+                                })}
+                            />
 
-        </form>
+                        </label>
+
+                        <label>
+                            Price ($)
+
+                            <input
+                                type="number"
+                                step="any"
+                                className={inputStyle}
+                                placeholder="0.00"
+                                aria-invalid={invalid("price")}
+                                value={formData.price}
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    price: e.target.value
+                                })}
+                            />
+
+                        </label>
+
+                        <label>
+                            Stock {!edit &&
+                                <span className="font-normal">(optional)</span>
+                            }
+
+                            <input
+                                type="number"
+                                className={inputStyle}
+                                placeholder="0"
+                                aria-invalid={invalid("stock")}
+                                value={formData.stock}
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    stock: e.target.value
+                                })}
+                            />
+
+                        </label>
+
+                        <label className="sm:col-span-2">
+                            Description <span className="font-normal">(optional)</span>
+
+                            <textarea
+                                rows={3}
+                                className={inputStyle}
+                                placeholder="Describe the product"
+                                aria-invalid={invalid("description")}
+                                value={formData.description}
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    description: e.target.value
+                                })}
+                            />
+
+                        </label>
+
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between
+                        gap-3 border-t border-sky-100 pt-5">
+
+                        <label className="flex cursor-pointer items-center gap-2">
+
+                            <input
+                                type="checkbox"
+                                checked={formData.isActive}
+                                className="size-4 accent-brand-dark
+                                focus:ring-2 focus:ring-brand"
+                                onChange={(e) => setFormData({
+                                    ...formData,
+                                    isActive: e.target.checked
+                                })}
+                            />
+
+                            Active
+
+                        </label>
+
+                        <Button variant="primary" type="submit" disabled={saving}>
+                            {saving ? "Saving..." : edit ? "Save Changes" : "Add Product"}
+                        </Button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
     )
 }

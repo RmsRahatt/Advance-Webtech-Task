@@ -3,12 +3,12 @@
 import axios from "axios"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import ProductForm, { ProductFormData } from "@/custom_components/ProductForm"
+import ProductForm, { getErrors, type ProductFormData } from "@/custom_components/ProductForm"
 
 export default function AddProduct() {
 
     const router = useRouter()
-    const [errorMsg, setErrorMsg] = useState<string>("")
+    const [errors, setErrors] = useState<string[]>([])
 
     const initialValues = {
         name: "",
@@ -33,26 +33,15 @@ export default function AddProduct() {
             router.push("/products")
         }
         catch (error) {
-            const message = axios.isAxiosError(error)
-                ? error.response?.data?.message
-                : null
-
-            setErrorMsg(Array.isArray(message)
-                ? message.join(", ")
-                : message || "Failed to add product")
+            setErrors(getErrors(error))
         }
     }
 
     return (
-        <>
-            <h1>Add Product</h1>
-
-            <ProductForm
-                initialValues={initialValues}
-                submitData={submitData}>
-            </ProductForm>
-
-            <p className="text-red-600">{errorMsg}</p>
-        </>
+        <ProductForm
+            initialValues={initialValues}
+            submitData={submitData}
+            errors={errors}
+        />
     )
 }

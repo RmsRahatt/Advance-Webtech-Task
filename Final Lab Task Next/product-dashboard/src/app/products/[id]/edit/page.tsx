@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import axios from "axios"
 import { Product } from "@/types/product"
-import ProductForm, { ProductFormData } from "@/custom_components/ProductForm"
+import ProductForm, { getErrors, type ProductFormData } from "@/custom_components/ProductForm"
 
 export default function EditProduct() {
 
@@ -12,7 +12,7 @@ export default function EditProduct() {
     const router = useRouter()
 
     const [product, setProduct] = useState<Product | null>(null)
-    const [errorMsg, setErrorMsg] = useState<string>("")
+    const [errors, setErrors] = useState<string[]>([])
 
     useEffect(() => {
         async function loadData() {
@@ -23,8 +23,8 @@ export default function EditProduct() {
 
                 setProduct(response.data.data)
             }
-            catch {
-                setErrorMsg("Failed to load product")
+            catch (error) {
+                setErrors(getErrors(error))
             }
         }
 
@@ -45,17 +45,32 @@ export default function EditProduct() {
             router.push(`/products/${id}`)
         }
         catch (error) {
-            const message = axios.isAxiosError(error)
-                ? error.response?.data?.message
-                : null
-
-            setErrorMsg(Array.isArray(message)
-                ? message.join(", ")
-                : message || "Failed to update product")
+            setErrors(getErrors(error))
         }
     }
 
-    if (!product) return <p>{errorMsg || "Loading..."}</p>
+    if (!product && errors.length > 0) {
+        return (
+            <p role="alert"
+                className="m-6 rounded-lg bg-red-100 p-4 text-red-800">
+                {errors.join(", ")}
+            </p>
+        )
+    }
+
+    if (!product) {
+        return (
+            <div className="mx-auto grid max-w-2xl gap-5 p-6 sm:grid-cols-2">
+
+                {[1, 2, 3, 4, 5, 6].map(n => (
+                    <div key={n}
+                        className="h-20 animate-pulse rounded-lg bg-gray-200">
+                    </div>
+                ))}
+
+            </div>
+        )
+    }
 
     const initialValues = {
         name: product.name,
@@ -67,15 +82,12 @@ export default function EditProduct() {
     }
 
     return (
-        <>
-            <h1>Edit Product</h1>
-
-            <ProductForm
-                initialValues={initialValues}
-                submitData={submitData}>
-            </ProductForm>
-
-            <p className="text-red-600">{errorMsg}</p>
-        </>
+        <ProductForm
+            key={id}
+            edit
+            initialValues={initialValues}
+            submitData={submitData}
+            errors={errors}
+        />
     )
 }
