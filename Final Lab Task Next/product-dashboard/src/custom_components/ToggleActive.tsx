@@ -3,6 +3,7 @@
 import { useState } from "react"
 import axios from "axios"
 import { Product } from "@/types/product"
+import Button from "./Button"
 
 export default function ToggleActive({ product }: {
     product: Product
@@ -27,14 +28,26 @@ export default function ToggleActive({ product }: {
 
     return (
         <>
-            <p>Status: {isActive ? "Active" : "Inactive"}</p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
 
-            <button className="bg-blue-700 text-white p-2"
-                onClick={toggleProduct}>
-                Toggle Active
-            </button>
+                <span className={`text-xs font-semibold px-3 py-1 rounded-full
+                    ${isActive
+                        ? "bg-green-100 text-green-700"
+                        : "inactive bg-gray-200 text-gray-700"}`}>
+                    {isActive ? "Active" : "Inactive"}
+                </span>
 
-            <p className="text-red-600">{errorMsg}</p>
+                <Button variant="secondary" onClick={toggleProduct}>
+                    Toggle Active
+                </Button>
+
+            </div>
+
+            {errorMsg &&
+                <p className="bg-red-100 text-red-700 p-3 rounded-lg mt-3">
+                    {errorMsg}
+                </p>
+            }
         </>
     )
 }

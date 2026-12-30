@@ -37,7 +37,7 @@ export default function Home() {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-sky-100 to-sky-50">
+        <div className="min-h-screen bg-linear-to-b from-sky-100 to-sky-50">
 
             <div className="max-w-6xl mx-auto px-6 py-16">
 

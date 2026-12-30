@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react"
 import axios from "axios"
+import Link from "next/link"
 import { Product } from "@/types/product"
 import ProductCard from "@/custom_components/ProductCard"
-import Link from "next/link"
+import Button from "@/custom_components/Button"
 
 export default function Products() {
 
     const [products, setProducts] = useState<Product[]>([])
-    const [loading, setLoading] = useState<boolean>(true)
-    const [errorMsg, setErrorMsg] = useState<string>("")
-    const [keyword, setKeyword] = useState<string>("")
+    const [loading, setLoading] = useState(true)
+    const [errorMsg, setErrorMsg] = useState("")
+    const [keyword, setKeyword] = useState("")
     const [search, setSearch] = useState({ text: "" })
 
     useEffect(() => {
@@ -55,75 +56,115 @@ export default function Products() {
 
     async function deleteProduct(id: number) {
 
-        if (confirm("Are you sure you want to delete this product?")) {
-            try {
-                await axios.delete(`http://localhost:4000/products/${id}`)
+        if (!confirm("Are you sure you want to delete this product?")) return
 
-                setProducts(current => current.filter(p => p.id !== id))
-                setErrorMsg("")
-            }
-            catch (error) {
-                if (axios.isAxiosError(error)) {
-                    setErrorMsg(error.response?.data?.message ?? "Failed to delete product")
-                }
-                else {
-                    setErrorMsg("Failed to delete product")
-                }
-            }
+        try {
+            await axios.delete(`http://localhost:4000/products/${id}`)
+
+            setProducts(current => current.filter(p => p.id !== id))
+            setErrorMsg("")
+        }
+        catch (error) {
+            const message = axios.isAxiosError(error)
+                ? error.response?.data?.message
+                : null
+
+            setErrorMsg(message || "Failed to delete product")
         }
     }
 
     return (
-        <>
-            <h1>Products</h1>
+        <main className="min-h-screen bg-linear-to-b from-sky-100 to-sky-50">
 
-            <Link href="/products/new" className="text-blue-600 hover:underline">
-                Add Product
-            </Link>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
-            <br />
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
 
-            <label htmlFor="search">Search Product: </label>
+                    <h1 className="text-3xl sm:text-4xl font-bold text-brand-dark">
+                        Products
+                    </h1>
 
-            <input
-                type="text"
-                id="search"
-                className="border p-2"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-            />
+                    <Link href="/products/new"
+                        className="rounded-lg bg-brand-dark px-4 py-2.5
+                        text-sm font-semibold text-white shadow-sm
+                        hover:bg-sky-800">
+                        + Add Product
+                    </Link>
 
-            <button className="bg-blue-700 text-white p-2"
-                onClick={searchProduct}>
-                Search
-            </button>
+                </div>
 
-            {loading && <p>Loading...</p>}
+                <form className="flex gap-2 mb-7 bg-white shadow-sm p-3 rounded-2xl"
+                    onSubmit={(e) => {
+                        e.preventDefault()
+                        searchProduct()
+                    }}>
 
-            {!loading && errorMsg && <p className="text-red-600">{errorMsg}</p>}
+                    <label htmlFor="search" className="sr-only">
+                        Search products
+                    </label>
 
-            {!loading && !errorMsg && products.length === 0 &&
-                <p>No products yet</p>
-            }
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Search by product name"
+                        className="min-w-0 flex-1 rounded-lg border
+                        border-sky-200 px-3 py-2 text-slate-800
+                        focus:outline-none focus:ring-2 focus:ring-brand"
+                        value={keyword}
+                        onChange={(e) => setKeyword(e.target.value)}
+                    />
 
-            {!loading &&
-                <div className="grid grid-cols-3 gap-4">
-                    {
-                        products.map((p) => (
-                            <div key={p.id}>
+                    <Button variant="primary" type="submit" disabled={loading}>
+                        Search
+                    </Button>
+
+                </form>
+
+                {!loading && errorMsg &&
+                    <p role="alert"
+                        className="mb-5 rounded-lg bg-red-100 text-red-800 p-4">
+                        {errorMsg}
+                    </p>
+                }
+
+                {!loading && !errorMsg && products.length === 0 &&
+                    <p className="text-center text-slate-600 py-10">
+                        No products yet
+                    </p>
+                }
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    aria-busy={loading}>
+
+                    {loading ? (
+                        [1, 2, 3, 4, 5, 6].map(n => (
+                            <div key={n}
+                                className="h-80 rounded-2xl bg-gray-200 animate-pulse">
+                            </div>
+                        ))
+                    ) : (
+                        products.map(p => (
+                            <div key={p.id} className="relative">
 
                                 <ProductCard product={p}></ProductCard>
 
-                                <button className="bg-red-600 text-white p-2"
-                                    onClick={() => deleteProduct(p.id)}>
-                                    Delete
-                                </button>
+                                <div className="absolute bottom-5 right-5">
+
+                                    <Button variant="danger"
+                                        onClick={() => deleteProduct(p.id)}>
+                                        Delete
+                                    </Button>
+
+                                </div>
 
                             </div>
                         ))
-                    }
+                    )}
+
                 </div>
-            }
-        </>
+
+            </div>
+
+        </main>
     )
 }
