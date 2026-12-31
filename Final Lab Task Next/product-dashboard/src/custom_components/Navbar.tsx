@@ -9,21 +9,27 @@ import ThemeToggle from "./ThemeToggle"
 const links = [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
+    { name: "Rendering", href: "/rendering" },
     { name: "About", href: "/about" },
     { name: "Help", href: "/help" }
 ]
 
 export default function Navbar() {
+
     const pathname = usePathname()
     const [open, setOpen] = useState(false)
 
     return (
-        <nav className="bg-sky-400 text-sky-950 shadow-md dark:bg-slate-900 dark:text-sky-100">
+        <nav className="bg-sky-400 text-sky-950 shadow-md
+            dark:bg-slate-900 dark:text-sky-100">
 
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center
+                justify-between gap-4 px-4 py-3 sm:px-6">
 
                 <div className="md:hidden">
-                    <Button type="button" variant="secondary"
+
+                    <Button type="button"
+                        variant="secondary"
                         aria-expanded={open}
                         aria-controls="nav-links"
                         onClick={() => setOpen(!open)}>
@@ -31,6 +37,7 @@ export default function Navbar() {
                         {open ? "Close" : "Menu"}
 
                     </Button>
+
                 </div>
 
                 <div id="nav-links"
@@ -43,11 +50,13 @@ export default function Navbar() {
                             pathname.startsWith(link.href + "/")
 
                         return (
-                            <Link key={link.href}
+                            <Link
+                                key={link.href}
                                 href={link.href}
                                 prefetch={link.href === "/help" ? false : null}
                                 onClick={() => setOpen(false)}
                                 aria-current={pathname === link.href ? "page" : undefined}
+
                                 className={`py-2 font-semibold underline-offset-4 hover:underline
                                     ${active ? "underline decoration-2 dark:text-sky-300" : ""}`}>
 
